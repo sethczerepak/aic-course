@@ -262,7 +262,7 @@ h1{font-weight:700;font-size:46px;line-height:1.03;color:var(--cream);margin:4px
       if(sel!==q.getAttribute('data-correct')){var s=q.getAttribute('data-section');if(miss.indexOf(s)<0)miss.push(s);}
     });
     if(miss.length===0){
-      res.innerHTML='<div class="ok"><h2>Unlocked: Your Finished AI Copy Editor</h2><p>You passed. Two things are now yours. First, the fifth rule for your AI copy editor. Copy it and paste it into the same AI, right under your Lesson 4 rule. Now your editor also stops a bare claim and asks you the one question that matters: compared to what.</p><div class="code" id="rule"></div><button class="copy" id="copy" type="button">Copy the Rule</button><p style="margin-top:28px">Second, your practice prompt. Open a new chat in your AI app, paste this in, then swap your own claim into the brackets. The AI will ask you &ldquo;compared to what,&rdquo; and once you answer, it puts your frame in front of your claim.</p><div class="code" id="prompt"></div><button class="copy" id="copyp" type="button">Copy the Prompt</button></div>';
+      res.innerHTML='<div class="ok"><h2>Unlocked: Your Finished AI Copy Editor</h2><p>You passed. Two things are now yours. First, your finished AI copy editor: all nine rules in one block, in the order they run. Copy it and paste it into a fresh chat in your AI app. It replaces the nine separate rules you built lesson by lesson.</p><div class="code" id="rule"></div><button class="copy" id="copy" type="button">Copy the Rule</button><p style="margin-top:28px">Second, your practice prompt. Paste it in under the editor along with any piece of your copy. The AI will run every rule in order and show you what it flagged, rule by rule, without rewriting anything for you.</p><div class="code" id="prompt"></div><button class="copy" id="copyp" type="button">Copy the Prompt</button></div>';
       document.getElementById('rule').textContent=rule;
       document.getElementById('rule').innerHTML=document.getElementById('rule').innerHTML.replace(/(\/\/ BLOCK[^\n]*)/,'<span class="cm">$1</span>');
       document.getElementById('prompt').textContent=prompt;
@@ -270,7 +270,7 @@ h1{font-weight:700;font-size:46px;line-height:1.03;color:var(--cream);margin:4px
       document.getElementById('copyp').addEventListener('click',function(){navigator.clipboard.writeText(prompt).then(function(){document.getElementById('copyp').textContent='Copied';});});
     } else {
       var list=miss.map(function(s){return '<li>'+s+'</li>';}).join('');
-      res.innerHTML='<div class="miss"><h3>Not yet &mdash; the rule stays locked</h3><p>Rewatch these parts of the lesson, then try again:</p><ul>'+list+'</ul><a class="rewatch" href="'+VIDEO_URL+'" target="_blank" rel="noopener">Back to the course &nbsp;&rarr;</a></div>';
+      res.innerHTML='<div class="miss"><h3>Not yet &mdash; the rule stays locked</h3><p>Rewatch these lessons, then try again:</p><ul>'+list+'</ul><a class="rewatch" href="'+VIDEO_URL+'" target="_blank" rel="noopener">Back to the course &nbsp;&rarr;</a></div>';
     }
     res.scrollIntoView({behavior:'smooth',block:'center'});
   });
