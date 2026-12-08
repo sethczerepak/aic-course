@@ -31,6 +31,18 @@ Both checks also run automatically on every push (`.github/workflows/`). If a
 run fails, GitHub emails you. A red X on the commit means students are looking
 at a broken page: fix it before anything else.
 
+## And the live course, every day
+
+    python3 check_live_course.py
+
+The lesson pages live in GoHighLevel, not here, so they can break without this
+repo changing: a download unshared in Drive, a quiz embed removed, a "Click
+Here" button pointing at the wrong page. This walks the live course the way a
+student does, from the course home through every lesson to the Final Exam, and
+fails if any page, quiz, download or button is broken. It runs on GitHub every
+morning and emails you if it fails. When a new course level goes live, add its
+home page to `COURSES` at the top of the file.
+
 One rule that would have prevented the Final Exam bug: never paste multi-line
 text straight inside a `"..."` JavaScript string. A line break inside quotes
 breaks the whole script, and the page looks fine but nothing clicks.

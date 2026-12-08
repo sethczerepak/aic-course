@@ -1,0 +1,23 @@
+name: Check live course every day
+
+# Walks the live course on vqsuccess.com like a student: every page, quiz,
+# download and "next" button. The lesson pages live in GoHighLevel, so they can
+# break without anyone touching this repo. If this run fails, GitHub emails the
+# repo owner. Runs daily, on every push, and on demand (Actions tab > Run workflow).
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Walk the live course
+        run: python check_live_course.py
