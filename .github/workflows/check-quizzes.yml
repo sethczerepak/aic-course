@@ -1,0 +1,25 @@
+name: Check quizzes work
+
+# Runs on every push. If any quiz page is broken for students, this run fails
+# and GitHub emails the repo owner, so a broken page never sits unnoticed.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Every page runs, selects answers and unlocks
+        run: python check_works.py
+      - name: Every lesson quiz matches the Lessons 1-3 pattern
+        run: python check.py

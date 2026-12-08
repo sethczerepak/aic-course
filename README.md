@@ -18,6 +18,29 @@ with each other, it stops and says so instead of guessing.
 
 Exit code 1 means something deviates. Fix it before shipping.
 
+## And this: does it actually work?
+
+    python3 check_works.py
+
+`check.py` checks how a quiz looks. `check_works.py` checks that it runs. It
+opens every page, including `final-exam.html`, in a real headless browser and
+fails if the page throws a script error, if clicking an answer does not select
+it, if wrong answers unlock, or if right answers do not unlock the reward.
+
+Both checks also run automatically on every push (`.github/workflows/`). If a
+run fails, GitHub emails you. A red X on the commit means students are looking
+at a broken page: fix it before anything else.
+
+One rule that would have prevented the Final Exam bug: never paste multi-line
+text straight inside a `"..."` JavaScript string. A line break inside quotes
+breaks the whole script, and the page looks fine but nothing clicks.
+
+    var rule = "line one\nline two";     // fine: \n escapes
+    var rule = `line one
+    line two`;                            // fine: backticks
+    var rule = "line one
+    line two";                            // BROKEN
+
 ## Building a new quiz
 
 Copy the nearest existing quiz, swap the content, then run `check.py` until it
@@ -32,3 +55,9 @@ Quiz". Lessons 5, 6 and 7 were each built by copying the one before, so they
 inherited it. Lesson 7 also renamed its unlock button and dropped the VQ logo
 from its footer. None of it was caught until Seth spotted it himself, weeks
 later. That is what this check is for.
+
+In December 2026 the Final Exam shipped with a line break inside a JavaScript
+string. The questions displayed but no answer could be clicked, for every
+student, until one of them reported it on YouTube. `check.py` did not catch it
+because it never runs the page and never looked at the Final Exam.
+`check_works.py` and the automatic run on every push are what close that gap.
