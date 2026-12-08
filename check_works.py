@@ -17,7 +17,7 @@ headless browser, the way a student would, and fails if:
 Needs Playwright:  pip install playwright && python3 -m playwright install chromium
 Exit code 1 if any page is broken.
 """
-import glob, os, sys
+import glob, os, re, sys
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +41,21 @@ def check(page, path):
 
     if page.locator("[data-correct]").count() == 0:
         return ["no questions found on the page"]
+
+    # Any "all five" / "all 27" the page says must match the real question count.
+    # Catches text copied from another quiz (the Final Exam once said "five").
+    count = page.locator("[data-correct]").count()
+    words = {"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,
+             "eight":8,"nine":9,"ten":10}
+    page.locator("#unlock").click()          # nothing answered yet
+    page.wait_for_timeout(150)
+    text = page.inner_text("body")
+    for said in re.findall(r"\b[Aa]ll (\w+) (?:questions|to unlock)", text):
+        n = words.get(said.lower(), int(said) if said.isdigit() else None)
+        if n is not None and n != count:
+            bad.append(f"page says 'all {said}' but has {count} questions")
+    page.goto("file://" + path)               # reset before the real test
+    page.wait_for_timeout(300)
 
     first = page.locator(".opt").first
     first.click()

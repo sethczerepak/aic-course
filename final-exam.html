@@ -255,7 +255,7 @@ h1{font-weight:700;font-size:46px;line-height:1.03;color:var(--cream);margin:4px
   document.getElementById('unlock').addEventListener('click',function(){
     var res = document.getElementById('result');
     var answered = qs.every(function(q){return q.querySelector('.opt[aria-pressed="true"]');});
-    if(!answered){res.innerHTML='<div class="miss"><h3>Hold on</h3><p>Answer all five questions first.</p></div>';return;}
+    if(!answered){res.innerHTML='<div class="miss"><h3>Hold on</h3><p>Answer all 27 questions first.</p></div>';return;}
     var miss=[];
     qs.forEach(function(q){
       var sel=q.querySelector('.opt[aria-pressed="true"]').getAttribute('data-opt');
